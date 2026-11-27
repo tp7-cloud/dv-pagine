@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifica tessera – Diario Venatorio</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f1f5f2;color:#12261b}
+main{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:18px;color:#1a3a2a;margin:8px 0 16px}
+.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+.big{font-size:20px;font-weight:700}
+.b{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+.ok{background:#dcfce7;color:#166534}.wn{background:#fef3c7;color:#92400e}.er{background:#fee2e2;color:#991b1b}
+.m{color:#555;font-size:13px;margin-top:6px}
+</style></head><body><main>
+<h1>Diario Venatorio · Verifica tessera</h1>
+<div id="o" class="c">Controllo in corso…</div>
+<script>
+/* Compila con i dati del tuo progetto Firebase (Impostazioni progetto → Generali) */
+var PROJECT = 'diario-venatorio', KEY = 'AIzaSyAPNr03MFSUj0ieUnc-CR1TSTCURSEziQI';
+function g(f,k){return f&&f[k]&&f[k].stringValue!==undefined?f[k].stringValue:''}
+function fd(s){return s?s.split('-').reverse().join('/'):'—'}
+function st(exp){if(!exp)return '<span class="b er">Mancante</span>';var n=Math.round((new Date(exp+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);
+ return n<0?'<span class="b er">Scaduto</span>':n<=60?'<span class="b wn">Scade tra '+n+' giorni</span>':'<span class="b ok">Valido</span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var t=(location.search.match(/[?&]t=([0-9a-f]{36})/)||[])[1],o=document.getElementById('o');
+function get(col){return fetch('https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents/'+col+'/'+t+'?key='+KEY).then(function(r){return r.status===404?null:r.ok?r.json():Promise.reject(r.status)})}
+if(!t){o.innerHTML='<span class="b er">Codice non valido</span>'}
+else Promise.all([get('verify'),get('vstat')]).then(function(r){
+ var v=r[0]&&r[0].fields,s=r[1]&&r[1].fields;
+ if(!v||!s){o.innerHTML='<span class="b er">Utente non trovato</span><div class="m">Il codice non corrisponde a nessun utente registrato.</div>';return}
+ var active=s.active&&s.active.booleanValue===true,ver=s.verified&&s.verified.booleanValue===true;
+ var h='<div class="big">'+esc(g(v,'n')+' '+g(v,'s'))+'</div><p>'+(active?'<span class="b ok">Utente registrato e attivo</span>':'<span class="b er">Utente NON attivo</span>')+' '+(ver?'<span class="b ok">Dati verificati dall’amministratore</span>':'<span class="b wn">Dati dichiarati dall’utente</span>')+'</p>';
+ h+='<p><b>Porto d’armi</b><br>N. '+esc(g(v,'lnum')||'—')+'<br>Valido dal '+fd(g(v,'lfrom'))+' al '+fd(g(v,'lto'))+'<br>'+st(g(v,'lto'))+'</p>';
+ h+='<p><b>ATC</b><br>'+esc(g(v,'ap')||'—')+'<br>Pagato il '+fd(g(v,'apay'))+' · valido fino al '+fd(g(v,'ato'))+'<br>'+st(g(v,'ato'))+'</p>';
+ h+='<p><b>Tassa di concessione governativa</b><br>Pagata il '+fd(g(v,'tpay'))+' · scade il '+fd(g(v,'tto'))+'<br>'+st(g(v,'tto'))+'</p>';
+ h+='<div class="m">Aggiornato: '+(v.ts&&v.ts.integerValue?new Date(+v.ts.integerValue).toLocaleString('it-IT'):'—')+'. Verifica sempre anche i documenti originali.</div>';
+ o.innerHTML=h;
+}).catch(function(){o.innerHTML='<span class="b er">Impossibile verificare</span><div class="m">Controlla la connessione e riprova.</div>'});
+</script></main></body></html>
