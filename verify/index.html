@@ -1,38 +1,66 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#15352a">
 <title>Verifica tessera – Diario Venatorio</title>
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#f1f5f2;color:#12261b}
-main{max-width:480px;margin:0 auto;padding:16px}
-h1{font-size:18px;color:#1a3a2a;margin:8px 0 16px}
-.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
-.big{font-size:20px;font-weight:700}
-.b{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
-.ok{background:#dcfce7;color:#166534}.wn{background:#fef3c7;color:#92400e}.er{background:#fee2e2;color:#991b1b}
-.m{color:#555;font-size:13px;margin-top:6px}
-</style></head><body><main>
-<h1>Diario Venatorio · Verifica tessera</h1>
-<div id="o" class="c">Controllo in corso…</div>
+:root{--bg:#eef3ee;--card:#fff;--fg:#13231b;--mut:#4d6155;--bd:#d8e3da;--ok:#14613b;--okb:#dcf0e2;--wn:#8a4b00;--wnb:#ffecd1;--er:#a3231b;--erb:#fde2df}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1712;--card:#15231c;--fg:#ecf3ee;--mut:#a5b7ab;--bd:#263a2f;--ok:#86d9a8;--okb:#17382a;--wn:#ffc27a;--wnb:#3a2710;--er:#ffb0a8;--erb:#41201d}}
+*{box-sizing:border-box}body{margin:0;font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{background:#15352a;color:#fff;padding:14px 16px}header div{max-width:30rem;margin:0 auto;display:flex;align-items:center;gap:12px}header b{display:block;font-size:1.0625rem}header span{color:#cfe3d6;font-size:.9375rem}
+main{max-width:30rem;margin:0 auto;padding:16px}.c{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}
+h1{font-size:1.625rem;line-height:1.15;margin:0 0 10px;overflow-wrap:anywhere}h2{font-size:1rem;margin:0}
+.b{display:inline-block;border-radius:99px;padding:4px 11px;font-size:.875rem;font-weight:600;background:var(--bd);margin:0 6px 6px 0}.ok{background:var(--okb);color:var(--ok)}.wn{background:var(--wnb);color:var(--wn)}.er{background:var(--erb);color:var(--er)}
+.r{padding:14px 0;border-top:1px solid var(--bd)}.r:first-child{border:0;padding-top:0}.r:last-child{padding-bottom:0}.r p{margin:2px 0 8px;overflow-wrap:anywhere}.r .b{margin:0}.m{color:var(--mut);font-size:.9375rem;margin:0}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit;margin-top:12px}
+</style></head><body>
+<header><div><svg viewBox="190 200 644 640" width="44" height="44" aria-hidden="true"><path fill="none" stroke="#f28a1e" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" d="M540 572C554 512 626 500 676 444C724 390 738 318 708 236M597.6 504.4C611.6 472.4 604 440 590 404M666.8 453.6C680.8 413.6 674 366 646 316M721.9 346.3C755.9 336.3 790 312 800 270"/><path fill="#f28a1e" d="M584 610C610 578 658 560 714 568C702 614 652 650 588 648Z"/><g transform="matrix(-1 0 0 1 1024 0)"><path fill="none" stroke="#f28a1e" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" d="M540 572C554 512 626 500 676 444C724 390 738 318 708 236M597.6 504.4C611.6 472.4 604 440 590 404M666.8 453.6C680.8 413.6 674 366 646 316M721.9 346.3C755.9 336.3 790 312 800 270"/><path fill="#f28a1e" d="M584 610C610 578 658 560 714 568C702 614 652 650 588 648Z"/></g><path fill="#f28a1e" d="M512 552C540 552 560 562 570 586C583 617 583 648 575 682C567 716 558 750 551 786C546 812 532 826 512 826C492 826 478 812 473 786C466 750 457 716 449 682C441 648 441 617 454 586C464 562 484 552 512 552Z"/><path fill="#15352a" d="M512 778c17 0 27 7 27 17 0 11-12 21-27 21s-27-10-27-21c0-10 10-17 27-17z"/></svg><p style="margin:0"><b>Diario Venatorio</b><span>Verifica della tessera</span></p></div></header>
+<main id="o" aria-live="polite"><section class="c"><p class="m">Controllo in corso…</p></section></main>
+<noscript><main><section class="c">Per la verifica serve JavaScript attivo.</section></main></noscript>
 <script>
-/* Compila con i dati del tuo progetto Firebase (Impostazioni progetto → Generali) */
+/* Dati del progetto Firebase (Impostazioni progetto, Generali). La chiave web è pubblica: la protezione sta nelle regole Firestore. */
 var PROJECT = 'diario-venatorio', KEY = 'AIzaSyAPNr03MFSUj0ieUnc-CR1TSTCURSEziQI';
-function g(f,k){return f&&f[k]&&f[k].stringValue!==undefined?f[k].stringValue:''}
-function fd(s){return s?s.split('-').reverse().join('/'):'—'}
-function st(exp){if(!exp)return '<span class="b er">Mancante</span>';var n=Math.round((new Date(exp+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);
- return n<0?'<span class="b er">Scaduto</span>':n<=60?'<span class="b wn">Scade tra '+n+' giorni</span>':'<span class="b ok">Valido</span>'}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var t=(location.search.match(/[?&]t=([0-9a-f]{36})/)||[])[1],o=document.getElementById('o');
-function get(col){return fetch('https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents/'+col+'/'+t+'?key='+KEY).then(function(r){return r.status===404?null:r.ok?r.json():Promise.reject(r.status)})}
-if(!t){o.innerHTML='<span class="b er">Codice non valido</span>'}
-else Promise.all([get('verify'),get('vstat')]).then(function(r){
- var v=r[0]&&r[0].fields,s=r[1]&&r[1].fields;
- if(!v||!s){o.innerHTML='<span class="b er">Utente non trovato</span><div class="m">Il codice non corrisponde a nessun utente registrato.</div>';return}
- var active=s.active&&s.active.booleanValue===true,ver=s.verified&&s.verified.booleanValue===true;
- var h='<div class="big">'+esc(g(v,'n')+' '+g(v,'s'))+'</div><p>'+(active?'<span class="b ok">Utente registrato e attivo</span>':'<span class="b er">Utente NON attivo</span>')+' '+(ver?'<span class="b ok">Dati verificati dall’amministratore</span>':'<span class="b wn">Dati dichiarati dall’utente</span>')+'</p>';
- h+='<p><b>Porto d’armi</b><br>N. '+esc(g(v,'lnum')||'—')+'<br>Valido dal '+fd(g(v,'lfrom'))+' al '+fd(g(v,'lto'))+'<br>'+st(g(v,'lto'))+'</p>';
- h+='<p><b>ATC</b><br>'+esc(g(v,'ap')||'—')+'<br>Pagato il '+fd(g(v,'apay'))+' · valido fino al '+fd(g(v,'ato'))+'<br>'+st(g(v,'ato'))+'</p>';
- h+='<p><b>Tassa di concessione governativa</b><br>Pagata il '+fd(g(v,'tpay'))+' · scade il '+fd(g(v,'tto'))+'<br>'+st(g(v,'tto'))+'</p>';
- h+='<div class="m">Aggiornato: '+(v.ts&&v.ts.integerValue?new Date(+v.ts.integerValue).toLocaleString('it-IT'):'—')+'. Verifica sempre anche i documenti originali.</div>';
- o.innerHTML=h;
-}).catch(function(){o.innerHTML='<span class="b er">Impossibile verificare</span><div class="m">Controlla la connessione e riprova.</div>'});
-</script></main></body></html>
+
+var o = document.getElementById('o'), t = (location.search.match(/[?&]t=([0-9a-f]{36})(?:&|$)/) || [])[1];
+/* crea un elemento: il testo viene sempre inserito come testo, mai come HTML */
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; for (var i = 3; i < arguments.length; i++) if (arguments[i]) e.appendChild(arguments[i]); return e; }
+function g(f, k) { return f && f[k] && typeof f[k].stringValue === 'string' ? f[k].stringValue : ''; }
+function date(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+function fd(s) { return date(s) ? s.split('-').reverse().join('/') : ''; }
+function state(exp) {
+  var d = date(exp); if (!d) return el('span', 'b er', 'Mancante');
+  var n = Math.round((d - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  return n < 0 ? el('span', 'b er', 'Scaduto il ' + fd(exp)) : n <= 60 ? el('span', 'b wn', n === 0 ? 'Scade oggi' : 'Scade il ' + fd(exp)) : el('span', 'b ok', 'Valido fino al ' + fd(exp));
+}
+function row(title, text, exp) { return el('div', 'r', '', el('h2', '', title), el('p', 'm', text), state(exp)); }
+function show() { o.textContent = ''; for (var i = 0; i < arguments.length; i++) if (arguments[i]) o.appendChild(arguments[i]); }
+function message(cls, title, text, retry) {
+  var b = retry && el('button', '', 'Riprova'); if (b) b.onclick = load;
+  show(el('section', 'c', '', el('span', 'b ' + cls, title), el('p', 'm', text), b));
+}
+function get(col) {
+  var c = window.AbortController ? new AbortController() : null, w = c && setTimeout(function () { c.abort(); }, 15000);
+  return fetch('https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/' + col + '/' + t + '?key=' + KEY, { signal: c ? c.signal : undefined }).then(function (r) { clearTimeout(w); if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+function load() {
+  if (!t) { message('er', 'Codice non valido', 'Inquadra di nuovo il QR dalla tessera nell’app.'); return; }
+  show(el('section', 'c', '', el('p', 'm', 'Controllo in corso…')));
+  Promise.all([get('verify'), get('vstat')]).then(function (r) {
+    var v = r[0] && r[0].fields, s = r[1] && r[1].fields;
+    if (!v) { message('er', 'Tessera non trovata', 'Il codice non corrisponde a nessun utente registrato.'); return; }
+    // Senza stato l'utente è registrato, ma l'amministratore non l'ha ancora controllato. "Non attivo" vale solo se l'ha deciso lui.
+    var off = !!(s && s.active && s.active.booleanValue === false), ver = !off && !!(s && s.verified && s.verified.booleanValue === true);
+    var name = (g(v, 'n') + ' ' + g(v, 's')).trim() || 'Nome non indicato', lic = g(v, 'lnum'), from = fd(g(v, 'lfrom')), when = v.ts && +(v.ts.integerValue || v.ts.doubleValue);
+    show(
+      el('section', 'c', '', el('h1', '', name), off ? el('span', 'b er', 'Utente non attivo') : el('span', 'b ok', 'Utente registrato'), ver ? el('span', 'b ok', 'Dati verificati dall’amministratore') : el('span', 'b wn', 'Dati dichiarati dall’utente')),
+      el('section', 'c', '',
+        row('Porto d’armi', lic ? 'N. ' + lic + (from ? ', rilasciato il ' + from : '') : 'Non inserito', g(v, 'lto')),
+        row('ATC', (g(v, 'ap') || 'Non inserito') + (fd(g(v, 'apay')) ? ', pagato il ' + fd(g(v, 'apay')) : ''), g(v, 'ato')),
+        row('Tassa di concessione governativa', fd(g(v, 'tpay')) ? 'Pagata il ' + fd(g(v, 'tpay')) : 'Non inserita', g(v, 'tto')),
+        v.ito || v.inn ? row('Assicurazione', g(v, 'inn') || 'Non inserita', g(v, 'ito')) : null),
+      el('p', 'm', (when ? 'Aggiornato il ' + new Date(when).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' }) + '. ' : '') + 'Controlla sempre anche i documenti originali.')
+    );
+  }).catch(function () { message('er', 'Impossibile verificare', 'Controlla la connessione e riprova.', true); });
+}
+load();
+</script></body></html>
