@@ -1,26 +1,46 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#15352a">
 <title>Informativa sulla privacy – Diario Venatorio</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:30px auto;padding:0 16px;color:#17261e}h1{font-size:26px}h2{font-size:19px;margin-top:28px}</style></head><body>
-<h1>Informativa sulla privacy – Diario Venatorio</h1>
-<p>Ultimo aggiornamento: [DATA]</p>
-<p>Titolare del trattamento: [NOME E COGNOME o RAGIONE SOCIALE], contatto: [EMAIL].</p>
-<h2>Dati che l'app tratta</h2>
+<style>
+:root{--bg:#eef3ee;--fg:#13231b;--mut:#4d6155;--a:#1e5a3c;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1712;--fg:#ecf3ee;--mut:#a5b7ab;--a:#86d9a8;--card:#15231c}}
+*{box-sizing:border-box}body{margin:0;font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{background:#15352a;color:#fff;padding:28px 16px}header div,main{max-width:44rem;margin:0 auto}h1{font-size:1.75rem;line-height:1.2;margin:0}header p{margin:6px 0 0;color:#cfe3d6}
+main{padding:8px 16px 48px}h2{font-size:1.1875rem;margin:28px 0 6px}p{margin:0 0 10px}ul{margin:0;padding-left:1.25rem}li{margin-bottom:6px}a{color:var(--a)}
+</style></head><body>
+<header><div><h1>Informativa sulla privacy</h1><p>Diario Venatorio, aggiornata il 28 dicembre 2026</p></div></header>
+<main>
+<!-- Titolare: aggiungi qui sotto il tuo nome e cognome (o la ragione sociale): la legge chiede che sia indicato. -->
+<h2>Titolare del trattamento</h2><p>L’amministratore dell’app, contattabile all’indirizzo <a href="mailto:t.p.cosovanu@gmail.com">t.p.cosovanu@gmail.com</a> (di seguito “Titolare”).</p>
+<h2>Quali dati trattiamo</h2>
 <ul>
-<li><b>Account:</b> nome, email e password (la password è gestita da Firebase Authentication, non la vediamo).</li>
-<li><b>Registro di caccia:</b> specie, data e ora, zona, eventuale posizione, note e richieste di correzione. Sono salvati sul telefono e online.</li>
-<li><b>Posizione:</b> il GPS serve a mostrare la tua posizione sulla mappa, al meteo e a precompilare i prelievi. La posizione in tempo reale non viene inviata ai nostri server; viene salvata online solo se la inserisci in un prelievo.</li>
-<li><b>Messaggi della chat</b> con nome e orario.</li>
-<li><b>Documenti, cani, punti sulla mappa:</b> restano solo sul tuo telefono.</li>
+<li><b>Dati di registrazione:</b> nome, cognome, data di nascita, numero di telefono, codice fiscale, indirizzo email, eventuale account Google.</li>
+<li><b>Dati dei documenti per la tessera:</b> numero e validità del porto d’armi, ATC scelto, date di pagamento ATC e tassa di concessione governativa, compagnia e scadenza dell’assicurazione.</li>
+<li><b>Dati di utilizzo venatorio:</b> prelievi registrati (specie, quantità, data, zona, cane, note e, solo se la inserisci, la posizione), richieste di correzione, messaggi in chat.</li>
+<li><b>Dati tecnici:</b> data dell’ultimo accesso.</li>
+<li><b>Posizione GPS:</b> è usata sul telefono per mappa e bussola e non viene inviata ai nostri server, salvo quando la aggiungi tu a un prelievo. Per il meteo viene inviata a Open-Meteo una posizione approssimata (circa 100 metri) o il centro della tua zona di caccia. I fornitori delle mappe (OpenStreetMap, OpenTopoMap) ricevono l’indirizzo IP e l’area che stai guardando.</li>
+<li><b>Solo sul tuo telefono:</b> foto e file allegati ai documenti, cani, note, impostazioni.</li>
 </ul>
-<h2>Come vengono usati</h2>
-<p>Per far funzionare l'app: accesso, approvazione degli utenti da parte dell'amministratore, gestione delle correzioni, chat. Non vendiamo i dati e non mostriamo pubblicità.</p>
-<h2>Dove sono conservati</h2>
-<p>Online sui servizi Google Firebase (Authentication e Firestore), con comunicazioni cifrate. Il meteo è fornito da Open-Meteo, a cui viene inviata la posizione approssimativa al momento della richiesta.</p>
+<h2>Perché li trattiamo e su quale base</h2>
+<ul>
+<li>Creare e gestire il tuo account, approvare le registrazioni e proteggere l’app (esecuzione del servizio richiesto).</li>
+<li>Mostrare la tessera con QR a chi la scansiona (tuo consenso, che puoi revocare eliminando l’account).</li>
+<li>Produrre statistiche aggregate d’uso a uso dell’amministratore (legittimo interesse alla gestione dell’app).</li>
+<li>Inviare le notifiche locali di scadenza (sul telefono, con il tuo permesso).</li>
+</ul>
+<h2>Dove sono conservati</h2><p>I dati online sono conservati su Google Firebase, che agisce come responsabile del trattamento. Il database (Firestore) si trova in Europa. Email e password sono gestite da Firebase Authentication, che usa anche server negli Stati Uniti, con le garanzie del Data Privacy Framework tra UE e USA. I dati non vengono venduti né ceduti a terzi per pubblicità.</p>
 <h2>Chi può vedere i dati</h2>
-<p>L'amministratore dell'app può vedere i profili degli utenti, i prelievi e le richieste di correzione. I messaggi della chat sono visibili agli utenti approvati.</p>
-<h2>I tuoi diritti e la cancellazione</h2>
-<p>Puoi eliminare il tuo account e i dati online in qualsiasi momento dall'app: <b>Profilo, poi Elimina il mio account</b>. In alternativa scrivi a [EMAIL] e cancelliamo i dati entro 30 giorni. Hai inoltre diritto di accesso, rettifica e opposizione secondo il GDPR.</p>
-<h2>Minori</h2>
-<p>L'app è destinata a persone maggiorenni.</p>
-<p>Per la tessera con QR vengono pubblicati, con un codice casuale, nome, cognome, numero e validità del porto d’armi, ATC e date di pagamento: sono leggibili solo da chi scansiona il QR. Puoi eliminarli cancellando l’account dall’app.</p></body></html>
+<ul>
+<li>Tu, sempre.</li>
+<li>L’amministratore, che vede profili, statistiche e prelievi.</li>
+<li>Chiunque scansioni il tuo QR: vede solo i dati della tessera indicati sopra.</li>
+<li>Gli altri utenti approvati: solo ciò che scrivi in chat.</li>
+</ul>
+<h2>Per quanto tempo</h2><p>Finché mantieni l’account. Eliminando l’account dall’app (Profilo oppure Impostazioni, poi Account) cancelli profilo, tessera, prelievi, correzioni e messaggi online, e i dati salvati sul telefono. Senza account, i dati si cancellano da Impostazioni, poi Dati e backup, oppure disinstallando l’app. Google può impiegare fino a 180 giorni per togliere i dati di accesso anche dalle copie di sicurezza.</p>
+<h2 id="cancellazione">Come eliminare l’account</h2><p>Nell’app apri <b>Profilo</b> e tocca <b>Elimina il mio account</b>. Se non riesci ad accedere, scrivi a <a href="mailto:t.p.cosovanu@gmail.com?subject=Eliminazione%20account%20Diario%20Venatorio">t.p.cosovanu@gmail.com</a> dall’indirizzo email con cui ti sei iscritto: cancelliamo account e dati entro 30 giorni.</p>
+<h2>I tuoi diritti</h2><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento, e revocare il consenso, scrivendo al Titolare. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
+<h2>Sicurezza</h2><p>Usiamo connessioni cifrate, regole di accesso che limitano ogni utente ai propri dati, blocco con PIN opzionale e controlli sui tentativi di accesso. Nessun sistema è sicuro al 100%: scegli una password robusta e non condividerla.</p>
+<h2>Minori</h2><p>L’app è riservata a maggiorenni.</p>
+</main></body></html>
